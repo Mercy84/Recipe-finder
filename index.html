@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Recipe Finder • TheMealDB</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cpath fill='%23ef4444' d='M32 58s-22-12.8-22-30A12 12 0 0 1 22 16c4.3 0 7.4 2 10 5 2.6-3 5.7-5 10-5a12 12 0 0 1 12 12c0 17.2-22 30-22 30z'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="container">
+    <h1>🍳 Recipe Finder</h1>
+    <p class="muted">Powered by <a href="https://www.themealdb.com/api.php" target="_blank" rel="noreferrer">TheMealDB</a> (no API key required)</p>
+    <form id="search-form" class="search-bar" autocomplete="off">
+      <input id="search-input" type="text" placeholder="Search recipes by name, e.g., 'chicken', 'pasta'…" />
+      <button type="submit" aria-label="Search">Search</button>
+      <button type="button" id="random-btn" class="ghost" title="Random recipe">🎲 Random</button>
+      <button type="button" id="favorites-btn" class="ghost" title="Show favorites">★ Favorites</button>
+    </form>
+    <div class="chips" id="quick-tags">
+      <button class="chip" data-q="chicken">chicken</button>
+      <button class="chip" data-q="pasta">pasta</button>
+      <button class="chip" data-q="paneer">paneer</button>
+      <button class="chip" data-q="biryani">biryani</button>
+      <button class="chip" data-q="salad">salad</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section id="results" class="grid"></section>
+    <div id="empty-state" class="empty hidden">Start by searching a recipe ↑ or try a random one 🎲</div>
+    <div id="loading" class="loading hidden" role="status" aria-live="polite">Loading…</div>
+  </main>
+
+  <!-- Details Modal -->
+  <dialog id="recipe-modal">
+    <article class="modal-card">
+      <header class="modal-header">
+        <h2 id="modal-title">Recipe</h2>
+        <button id="modal-close" class="icon-btn" aria-label="Close">✕</button>
+      </header>
+      <div id="modal-body" class="modal-body"></div>
+      <footer class="modal-footer">
+        <button id="fav-toggle" class="primary">★ Add to Favorites</button>
+        <a id="open-source" class="ghost" href="#" target="_blank" rel="noreferrer">Open Source Link</a>
+      </footer>
+    </article>
+  </dialog>
+
+  <footer class="container footer">
+    <small class="muted">Built for internships and demos • LocalStorage-based favorites • No build step required</small>
+  </footer>
+
+  <script src="app.js" type="module"></script>
+</body>
+</html>

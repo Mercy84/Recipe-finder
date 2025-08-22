@@ -1,0 +1,107 @@
+/* Basic modern, accessible styles */
+:root{
+  --bg:#0f2f4e;
+  --card:#111827;
+  --muted:#9ca3af;
+  --text:#e5e7eb;
+  --accent:#22d3ee;
+  --primary:#4f46e5;
+  --danger:#ef4444;
+  --ring: rgba(79,70,229,.35);
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:linear-gradient(180deg,#0b0f14,#0e1117);color:var(--text);font-family:ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,'Noto Sans',sans-serif;min-height:100%}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline}
+
+.container{max-width:1100px;margin-inline:auto;padding:1rem}
+header.container{padding-top:2rem}
+h1{margin:0 0 .25rem 0;font-size:clamp(1.6rem,2vw+1rem,2.2rem)}
+.muted{color:var(--muted)}
+
+.search-bar{display:flex;gap:.5rem;margin-top:1rem;flex-wrap:wrap}
+.search-bar input{
+  flex:1;min-width:220px;padding:.8rem 1rem;border-radius:.8rem;border:1px solid #1f2937;background:var(--card);color:var(--text);
+  outline:none;box-shadow:0 0 0 0 transparent;transition:box-shadow .2s,border-color .2s;
+}
+.search-bar input:focus{border-color:var(--primary);box-shadow:0 0 0 .25rem var(--ring)}
+.search-bar button{padding:.8rem 1rem;border:none;border-radius:.8rem;background:var(--primary);color:white;cursor:pointer}
+.search-bar .ghost{background:#1f2937;color:var(--text)}
+.search-bar button:hover{filter:brightness(1.08)}
+
+.chips{display:flex;gap:.5rem;margin-top:.75rem;flex-wrap:wrap}
+.chip{background:#111827;color:#cbd5e1;border:1px solid #1f2937;border-radius:999px;padding:.4rem .8rem;cursor:pointer}
+.chip:hover{border-color:#334155}
+
+.grid{
+  display:grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+  gap:1rem;margin-top:1.25rem
+}
+.card{
+  background:var(--card);border:1px solid #1f2937;border-radius:1rem;overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .15s ease, box-shadow .15s ease;
+  box-shadow:0 1px 0 rgba(255,255,255,.02), 0 10px 25px rgba(0,0,0,.3);
+}
+.card:hover{transform:translateY(-2px)}
+.card img{width:100%;height:160px;object-fit:cover;display:block}
+.card .content{padding:.8rem}
+.card h3{margin:.3rem 0;font-size:1.05rem}
+.badge{font-size:.75rem;color:#cbd5e1;background:#0b1220;border:1px solid #1f2937;border-radius:.5rem;padding:.2rem .45rem;margin-right:.3rem}
+.card .actions{
+  display:flex;gap:.5rem;align-items:center;justify-content:space-between;padding:.8rem;border-top:1px solid #1f2937
+}
+.icon-btn{background:#111827;border:1px solid #1f2937;color:#e5e7eb;border-radius:.6rem;padding:.45rem .6rem;cursor:pointer}
+.icon-btn:hover{border-color:#334155}
+.icon-btn.danger{background:#1b0b10;border-color:#3c0b12;color:#fecaca}
+
+.empty,.loading{text-align:center;margin:3rem 0;color:var(--muted)}
+.hidden{display:none}
+
+.footer{padding-bottom:3rem}
+
+/* Modal */
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog{border:none;border-radius:1rem;padding:0;max-width:900px;width:95%}
+.modal-card{background:#0b0f14;border:1px solid #1f2937;border-radius:1rem;overflow:hidden}
+.modal-header{display:flex;align-items:center;justify-content:space-between;padding:1rem 1.2rem;border-bottom:1px solid #1f2937}
+.modal-body{display:grid;grid-template-columns: 320px 1fr;gap:1rem;padding:1rem}
+.modal-footer{display:flex;gap:.6rem;justify-content:flex-end;padding:1rem;border-top:1px solid #1f2937}
+.primary{background:var(--primary);color:white;border:none;border-radius:.6rem;padding:.7rem 1rem;cursor:pointer}
+.primary[disabled]{opacity:.7;cursor:not-allowed}
+
+@media (max-width: 780px){
+  .modal-body{grid-template-columns: 1fr}
+}
+/* Only make the recipe instructions white */
+.modal-body p.instructions {
+  color: white;
+}
+/* Make headings and content inside modal white */
+.modal-body h3 {
+  color: white;
+}
+
+#modal-ingredients {
+  color: white;
+  line-height: 1.6;
+}
+
+.modal-body p.instructions {
+  color: white;
+  line-height: 1.6;
+}
+/* Target the specific ingredients list we added in app.js */
+#modal-ingredients,
+#modal-ingredients li {
+  color: #ffffff;
+  line-height: 1.6;
+}
+/* Force Ingredients list + items to be white */
+.modal-body ul,
+.modal-body ul li,
+#modal-ingredients,
+#modal-ingredients li {
+  color: #ffffff !important;
+}
